@@ -1,0 +1,64 @@
+## Spring Boot Application Properties - Profile=default
+
+spring:
+  application:
+    name: expenseReimbursement
+
+  ## profile property
+  profiles:
+    active: default
+
+  ## Datasource connection properties
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+
+  ## Flyway migrations
+  flyway:
+    enabled: true
+    locations: classpath:db/migrations
+
+  ## Session management in "jdbc"
+  session:
+    jdbc:
+      initialize-schema: always
+    timeout: 30m
+
+  ## Hibernate properties
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: false
+
+logging:
+  level:
+    org:
+      hibernate:
+        sql: DEBUG
+
+## Actuator Properties
+
+management:
+  endpoints:
+    web:
+      base-path: /manage
+      exposure:
+        include: "*"
+  metrics:
+    distribution:
+      percentiles-histogram:
+        http:
+          server:
+            requests: true
+  observations:
+    annotations:
+      enabled: true
+
+## application configuration
+app:
+  monitoring:
+    execution-threshold-ms: 500

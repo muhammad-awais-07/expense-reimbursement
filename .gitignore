@@ -1,0 +1,11 @@
+## directories
+
+.idea/
+target/
+logs/
+
+## environment variables
+.env
+
+## other files
+guideline.md
